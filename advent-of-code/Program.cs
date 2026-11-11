@@ -7,16 +7,16 @@ using org.jjohnston.aoc.days;
 
 
 
-GlobalConfig.DebugInputs = false;
-// GlobalConfig.DebugInputs = true;
+// GlobalConfig.DebugInputs = false;
+GlobalConfig.DebugInputs = true;
 
 // GlobalConfig.DebugTests = false;
 GlobalConfig.DebugTests = true;
 
-string strYear = "2025";
-string strDay = "7";
-// WhichStar theStar = WhichStar.First;
-WhichStar theStar = WhichStar.Second;
+string strYear = "2026";
+string strDay = "1";
+WhichStar theStar = WhichStar.First;
+// WhichStar theStar = WhichStar.Second;
 
 
 
