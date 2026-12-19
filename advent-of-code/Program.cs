@@ -14,7 +14,7 @@ GlobalConfig.DebugInputs = false;
 GlobalConfig.DebugTests = true;
 
 string strYear = "2026";
-string strDay = "3";
+string strDay = "4";
 // WhichStar theStar = WhichStar.First;
 WhichStar theStar = WhichStar.Second;
 
