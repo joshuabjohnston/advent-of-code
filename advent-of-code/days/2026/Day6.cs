@@ -225,7 +225,7 @@ public class Grid
         return steps;
     }
 
-    public GridNode[][] ConstructTopDiagonalGrid(bool debug = false)
+    public GridNode[][] ConstructGrid(bool debug = false)
     {
         List<GridNode> minorPath = this.WalkEdgeFromOrigin(Grid.WalkMode.Lesser);
         int gridWidth = minorPath.Count;
@@ -266,13 +266,23 @@ public class Grid
         }
 
         // go down the first column
-        for (int r = 1; r < gridMatrix.Length; r++)
+        for (int d = 1; d < (gridMatrix.Length * 2); d++)
         {
             // march across diagonal, up and to the right
             int curC = 1;
-            int curR = r;
+            int curR = d;
+            if (d >= gridMatrix.Length)
+            {
+                curR = gridMatrix.Length - 1;
+                int diff = d - curR;
+                curC += diff;
+            }
 
-            while (curR > 0)
+            if (curR > gridMatrix.Length || curC > gridMatrix[0].Length) break;
+
+            if (debug) Console.Out.WriteLine($"step {d} starts at {curR}, {curC}");
+
+            while (curR > 0 && curC < gridMatrix[0].Length)
             {
                 // node to left, node to above. I am the node they both connect to in common.
                 GridNode left = gridMatrix[curR][curC - 1];
@@ -305,8 +315,6 @@ public class Grid
                 curR--;
             }
         }
-
-
 
         return gridMatrix;
     }
@@ -345,11 +353,39 @@ public class Day6 : AbstractDay
             Console.Out.WriteLine($"\tOrigin == {theGrid.OriginCorner.ID}");
         }
 
-        GridNode[][] gridMatrix = theGrid.ConstructTopDiagonalGrid(debug);
+        GridNode[][] gridMatrix = theGrid.ConstructGrid(debug);
         if (debug) PrintGrid(gridMatrix);
         idInMiddle = gridMatrix[gridMatrix.Length / 2][gridMatrix[0].Length / 2].ID;
 
+        PrintCoordsOfPointsWeCareAbout(gridMatrix);
+
+        /**
+        |
+        |    2 (29,59)
+        |
+        |                       3 (56, 35)
+        |               1 (47, 30) == at (4,13)
+        |
+        |
+        ---------------------------------------
+        **/
+
         return $"id in the middle is {idInMiddle}";
+    }
+
+    public void PrintCoordsOfPointsWeCareAbout(GridNode[][] gridMatrix)
+    {
+        for (int r = 0; r < gridMatrix.Length; r++)
+        {
+            for (int c = 0; c < gridMatrix.Length; c++)
+            {
+                GridNode gn = gridMatrix[r][c];
+                if (gn.ID == 1 || gn.ID == 2 || gn.ID == 3 || gn.ID == 2026)
+                {
+                    Console.Out.WriteLine($"{gn.ID} is at ({r},{c})");
+                }
+            }
+        }
     }
 
     public void PrintGrid(GridNode[][] gridMatrix)
